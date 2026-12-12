@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From statement to credit review</title>
+<meta name="claude:search" content="Lending case study that traces a missing loan payment from a financial statement into a credit decision. Visitors drag a slider, include or exclude a second loan and watch the debt service coverage ratio change, then step through source, loan system and credit report fields. Editorial layout with a sticky section nav.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mono-badge">ds</span>Deep Shah</a>
+  <nav class="main" aria-label="Main"><a class="hide-sm" href="index.html#work">Work</a><a class="hide-sm" href="index.html#about">About</a><a class="hide-sm" href="index.html#skills">Skills</a><a class="btn ghost" href="resume.html">Résumé ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <div class="narrow" style="padding:0">
+  <a class="back" href="index.html#work">← Selected work</a>
+  <div class="page-head">
+    <span class="eyebrow">Lending case study</span>
+    <h1>From statement<br>to <em>credit review.</em></h1>
+    <p class="lead">How I connect extracted financial figures, repeatable calculations and underwriter review in loan origination.</p>
+  </div>
+  </div>
+  <div class="with-nav narrow" style="padding:0">
+    <nav class="side" aria-label="Sections"><a href="#problem">Problem</a><a href="#role">My Role</a><a href="#build">Build</a><a href="#ba">BA &amp; UAT Sample</a><a href="#results">Results</a></nav>
+    <div class="prose">
+      <h2 id="problem">The missing obligation</h2>
+      <p>A ratio can look plausible even when a loan payment is missing. In this synthetic file, $180,000 in cash available against $120,000 in annual payments gives 1.50× coverage. A second $30,000 obligation changes the result to 1.20×.</p>
+      <h2 id="role">My role</h2>
+      <p>At Intellect Design Arena, I define lending workflows, map agent inputs and outputs to LOS fields, write acceptance criteria and test AI outputs against source documents. For financial analysis, I combine LLM extraction with Python calculations and review the output with lending stakeholders.</p>
+      <h2 id="build">Try the calculation</h2>
+      <div class="calc" id="calc">
+        <div class="top"><span class="eyebrow">Interactive · synthetic file</span><button class="btn light" id="replay" style="min-height:40px">↻ Replay</button></div>
+        <div class="grid">
+          <div>
+            <h3>Trace a missing payment.</h3>
+            <p>The draft counts one loan. Reconcile the second loan against the payment schedule, then follow the total into the report.</p>
+            <label for="loanB"><span>Loan B · annual payments</span><b id="bVal">$30,000</b></label>
+            <input type="range" id="loanB" min="0" max="90000" step="5000" value="30000">
+            <label class="chk"><input type="checkbox" id="incB"> Include Loan B in debt service</label>
+          </div>
+          <div>
+            <div class="sched"><span class="eyebrow" style="color:var(--accent)" id="sLabel">Source schedule</span><h4 id="sTitle">Annual scheduled payments</h4><div id="sched"></div><small id="schedNote"></small></div>
+            <div class="stages" role="group" aria-label="Trace stage"></div>
+          </div>
+        </div>
+        <div class="out">
+          <span>Coverage</span><span class="ratio" id="ratio" aria-live="polite">1.50×</span>
+          <span><span id="formula"></span><br><span class="verdict" id="verdict"></span></span>
+          <button class="btn light" id="nextStep" style="min-height:40px">Trace next step →</button>
+        </div>
+      </div>
+      <h2>Follow the field into the credit report</h2>
+      <div class="trace" data-trace="credit"></div>
+      <h2 id="ba">A sample BA deliverable</h2>
+      <p><b>User story.</b> As an underwriter, I need every annual debt payment linked to supporting evidence so I can review and reproduce the coverage ratio.</p>
+      <div>
+        <p style="color:var(--ink);font-weight:600;margin-bottom:6px">Illustrative field mapping</p>
+        <table class="stack"><thead><tr><th>Source</th><th>LOS field</th><th>Acceptance criterion</th></tr></thead><tbody>
+          <tr><td>Cash available for debt service</td><td>Annual cash available</td><td>Use the same currency and period as the debt schedule.</td></tr>
+          <tr><td>Scheduled obligations A + B</td><td>Annual debt service</td><td>Include each confirmed obligation once. Flag missing payment amounts.</td></tr>
+          <tr><td>Cash available ÷ payments</td><td>DSCR</td><td>Display two decimals. If payments are zero or missing, request review.</td></tr>
+        </tbody></table>
+      </div>
+      <h3>Policy and exception paths</h3>
+      <p>For this sample only, the policy threshold is 1.25×. A reconciled result at or above 1.25× passes this rule. A result below 1.25× goes to deviation review. An unreconciled schedule stays in document review.</p>
+      <h3>Regression check</h3>
+      <p>Given $180,000 available and annual obligations of $120,000 and $30,000, expect $150,000 annual debt service, 1.20× coverage and a deviation. Reprocessing the same schedule must return the same result.</p>
+      <h2 id="results">Results</h2>
+      <p>The reconciled file reports 1.20× instead of a misleading 1.50×, and routes to deviation review with each payment traceable to its source. Across the lending agents I've built, this kind of traceable output saved about 2 hours per application in client UAT.</p>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap">© <span data-year></span> Deep Shah · Jersey City, NJ</div></footer>
+<script src="config.js"></script><script src="assets/content.js"></script><script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-Up Agent</title>
+<meta name="claude:search" content="Project page for an email follow-up agent and its demo dashboard. Visitors step through how a task becomes an approved reminder and a recorded outcome, see live service status and can load the hosted demo inline. Editorial layout with large serif headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-root="../">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../index.html"><span class="mono-badge">ds</span>Deep Shah</a>
+  <nav class="main" aria-label="Main"><a class="hide-sm" href="../index.html#work">Work</a><a class="hide-sm" href="../index.html#about">About</a><a class="hide-sm" href="../index.html#skills">Skills</a><a class="btn ghost" href="../resume.html">Résumé ↗</a></nav>
+</div></header>
+<main class="wrap"><div class="narrow" style="padding:0">
+  <a class="back" href="../index.html#work">← Selected work</a>
+  <div class="page-head">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="eyebrow">Workflow automation</span><span class="status" data-status="followup-agent">Checking…</span></div>
+    <h1>Follow-Up Agent<span class="dot">.</span></h1>
+    <p class="lead">A reminder moves from a business rule to a message and a recorded outcome.</p>
+  </div>
+  <div class="prose">
+    <h2>My contribution</h2>
+    <p>I built a follow-up agent and a dashboard for managing tasks, reviewing draft reminders and tracking outcomes. The dashboard receives signed webhook events from the agent. In the walkthrough, a post-demo task produces a draft, the owner approves it, and the dashboard records the simulated send.</p>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a class="btn solid" data-wake href="https://followup-dashboard-vtsm.onrender.com" target="_blank" rel="noopener">Open live project ↗</a><span>The hosted demo requires a shared login.</span></div>
+    <div class="trace" data-trace="followup" style="margin-top:12px"></div>
+    <h2 id="walkthrough">Watch a follow-up run.</h2>
+    <p>Product walkthrough on simulated data. Create a task, preview the draft, run a check and approve it, then watch each signed webhook arrive.</p>
+    <div class="embed" data-embed="https://followup-dashboard-vtsm.onrender.com" data-title="Follow-Up Agent demo dashboard">
+      <div class="bar"><b>Follow-Up Agent demo</b><span class="stats" data-stats="followup-agent"></span></div>
+      <div class="placeholder"><div><p style="margin-bottom:14px">The demo runs on Render and can take about a minute to wake.</p><button class="btn solid">Load the live demo</button></div></div>
+    </div>
+  </div></div></main>
+<footer><div class="wrap">© <span data-year></span> Deep Shah · Jersey City, NJ</div></footer>
+<script src="../config.js"></script><script src="../assets/content.js"></script><script src="../assets/site.js"></script>
+</body>
+</html>
