@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Shah</title>
+<meta name="claude:search" content="Personal portfolio of a lending business and AI analyst. Visitors browse selected AI projects with live status badges, explore skills by role, try an interactive loan coverage calculation and ask a portfolio chat assistant. Clean editorial look with large serif headings on off-white paper and deep green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-root="">
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><span class="mono-badge">ds</span>Deep Shah</a>
+  <nav class="main" aria-label="Main"><a class="hide-sm" href="index.html#work">Work</a><a class="hide-sm" href="index.html#about">About</a><a class="hide-sm" href="index.html#skills">Skills</a><a class="btn ghost" href="resume.html">Résumé ↗</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+  <section class="hero" style="padding-top:clamp(40px,7vw,84px)">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Jersey City, NJ</span>
+      <h1>Deep <em>Shah.</em></h1>
+      <p class="role">Lending Business &amp; AI Analyst</p>
+      <p class="lead">I design lending workflows and build AI tools that turn financial documents into underwriter-ready analysis.</p>
+      <div class="cta"><a class="btn solid" href="#work">Explore my work <span aria-hidden="true">→</span></a><a class="link" href="resume.html">View résumé ↗</a></div>
+      <div class="roles">Explore by role <button data-role="ba" aria-pressed="false">Lending BA</button><button data-role="ai" aria-pressed="false">AI Engineering</button></div>
+    </div>
+    <div class="portrait">
+      <!-- Drop your photo at assets/photo.jpg and it replaces the monogram. -->
+      <img src="assets/photo.jpg" alt="Deep Shah" onerror="this.remove()">
+      <span class="initials" aria-hidden="true">ds</span>
+      <div class="cap"><span>Deep Shah</span><span>Lending × Applied AI</span></div>
+    </div>
+  </section>
+  <hr>
+  <section id="work">
+    <h2>Selected <em>work.</em></h2>
+    <a class="feature" href="case-study.html">
+      <div class="art"><div class="receipt" aria-live="polite">
+        <span class="eyebrow">▤ Credit review</span>
+        <div class="k">Annual cash available</div><div class="v">$180,000</div>
+        <div class="k">Debt service coverage</div><div class="big" id="receipt-ratio">1.20×</div>
+        <div class="note" id="receipt-note">Includes both scheduled obligations</div>
+      </div></div>
+      <div class="body">
+        <span class="eyebrow">Featured case study · Lending</span>
+        <h3>Financial statement analysis</h3>
+        <p class="lead">Follow one missing loan payment from the financial statement into the credit decision. Inspect the field mapping and try the calculation yourself.</p>
+        <span class="link">Read the case study →</span>
+      </div>
+    </a>
+    <div class="cards" id="cards"></div>
+    <p class="sample-note" data-live-note hidden>Status shown is a sample until the Control API is connected.</p>
+  </section>
+  <hr>
+  <section id="about" class="about">
+    <div><span class="eyebrow">About me</span><h2>From requirements to <em>working systems.</em></h2></div>
+    <div>
+      <p class="lead" style="color:var(--ink)">I'm a Programmer Analyst at Intellect Design Arena. I lead functional design for the U.S. lending demo and build AI agents for document review and financial analysis. I work with product teams, engineers and underwriters.</p>
+      <div class="figs"><div><b>23</b><span>Lending AI agents developed</span></div><div><b>~2 hrs</b><span>Saved per application in client UAT</span></div></div>
+    </div>
+  </section>
+  <hr>
+  <section id="skills">
+    <h2>Skills in <em>practice.</em></h2>
+    <div class="skills"><div id="skill-tabs" role="tablist" aria-label="Skills" aria-orientation="vertical"></div><div id="skill-panel" role="tabpanel" aria-live="polite"></div></div>
+  </section>
+  <section style="padding-top:0">
+    <div class="band"><div><span class="eyebrow">Résumé</span><h2>Experience at a glance.</h2><p>Intellect Design Arena · Stevens Institute of Technology · Herba Technologies</p></div><a class="btn solid" href="resume.html">Read my résumé ↗</a></div>
+  </section>
+  <hr>
+  <section id="contact" class="contact">
+    <span class="eyebrow">Contact</span>
+    <h2 style="margin:18px 0 26px">Get in <em>touch.</em></h2>
+    <a class="mail" href="mailto:deep1997shah@gmail.com">deep1997shah@gmail.com ↗</a>
+    <div class="row"><a class="link" data-href="linkedin" href="#">LinkedIn ↗</a><a class="link" data-href="github" href="#">GitHub ↗</a></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">© <span data-year></span> Deep Shah · Jersey City, NJ</div></footer>
+<script src="config.js"></script><script src="assets/content.js"></script><script src="assets/site.js"></script>
+</body>
+</html>

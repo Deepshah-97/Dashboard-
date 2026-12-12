@@ -24,7 +24,10 @@ update public.project_config
    set enabled = true,
        model_free = 'groq/llama-3.3-70b-versatile',
        voice_model = 'vapi',
-       extra = jsonb_build_object('score_threshold', 70, 'voice_provider', 'vapi', 'email', 'smtp')
+       voice_calls_enabled = true,   -- owner wants visitors to try real calls; capped per visitor below
+       daily_budget_usd = 1.00,      -- PLACEHOLDER: owner will set real caps later
+       extra = jsonb_build_object('score_threshold', 70, 'voice_provider', 'vapi', 'email', 'smtp',
+                                 'max_voice_calls_per_visitor', 1)
  where project_id = 'recruit-ai';
 
 update public.project_config

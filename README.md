@@ -70,3 +70,7 @@ Needs a local Postgres. Point `TEST_PG_ADMIN_DSN` at it (default `postgresql://p
 pip install fastapi httpx "psycopg[binary,pool]" pydantic-settings pyjwt pytest
 pytest
 ```
+
+## Portfolio site
+
+`portfolio/` is the public site (static, no build step). See `portfolio/README.md`.

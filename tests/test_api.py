@@ -71,9 +71,10 @@ def test_check_rate_limits_per_visitor(client):
     assert client.post("/projects/recruit-ai/check", headers=P(), json={"visitor_id": "v2"}).json()["allowed"]
 
 
-def test_voice_blocked_by_default(client):
-    r = client.post("/projects/recruit-ai/check", headers=P(), json={"visitor_id": "v3", "action": "voice_call"})
-    assert r.json() == {"allowed": False, "reason": "voice_disabled", "run_id": None, "remaining_today": None}
+def test_voice_calls_one_per_visitor(client):
+    call = lambda v: client.post("/projects/recruit-ai/check", headers=P(), json={"visitor_id": v, "action": "voice_call"}).json()
+    assert call("v3")["allowed"] is True
+    assert call("v3")["reason"] == "rate_limited"
 
 
 def test_events_hash_visitor_and_reject_reserved(client, dsn):
