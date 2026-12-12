@@ -59,7 +59,7 @@ def test_config_requires_matching_token(client):
     assert client.get("/projects/recruit-ai/config", headers=P(OTHER_TOKEN)).status_code == 403
     r = client.get("/projects/recruit-ai/config", headers=P())
     assert r.status_code == 200
-    assert r.json()["llm_mode"] == "free" and r.json()["model"] == "groq/llama-3.1-8b-instant"
+    assert r.json()["llm_mode"] == "free" and r.json()["model"] == "groq/llama-3.3-70b-versatile"
     assert "daily_budget_usd" not in r.json()
 
 
@@ -148,7 +148,7 @@ def test_power_toggle_calls_render(client, monkeypatch):
 
     r = client.post("/admin/projects/recruit-ai/power", headers=owner_headers(), json={"on": False}).json()
     assert r == {"enabled": False, "services": 1, "errors": {}}
-    assert calls[-1] == ("POST", "/v1/services/srv-REPLACE-BACKEND/suspend", "Bearer rnd_test")
+    assert calls[-1] == ("POST", "/v1/services/srv-d7a1bichg0os73b7fq80/suspend", "Bearer rnd_test")
     assert client.get("/public/projects/recruit-ai/status").json()["status"] == "paused"
     assert client.post("/projects/recruit-ai/check", headers=P(), json={"visitor_id": "v10"}).json()["reason"] == "disabled"
 

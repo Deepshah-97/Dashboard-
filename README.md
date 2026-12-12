@@ -4,12 +4,12 @@ Public AI portfolio plus a private owner dashboard that controls each project (R
 
 
 Foundation for the AI Portfolio Control Dashboard: database, Control API, and the `control_client`
-library each project uses. Built from the spec's defaults; values marked `REPLACE-ME` wait on the
-Section 12 answers.
+library each project uses. `seed.sql` holds the three projects: Recruit AI, Follow-Up Agent
+(agent + demo dashboard on Render) and the Driftline chatbot (static demo, no Render service).
 
 ```
 supabase/migrations/0001_init.sql   schema, views, RLS
-supabase/seed.sql                   owner email + Recruit AI placeholder row
+supabase/seed.sql                   the three projects, their Render services and models
 control_api/                        FastAPI service for Render (render.yaml at repo root)
 control_client/                     pip-installable client for project backends
 scripts/new_project_token.py        mint a PROJECT_TOKEN (only its hash goes in the DB)
@@ -19,7 +19,7 @@ tests/                              19 tests against real Postgres (RLS, API, cl
 ## Setup
 
 1. **Supabase:** create a project, run `0001_init.sql` then `seed.sql` in the SQL editor
-   (put your real email in `owners`).
+   Then add your email: `insert into owners values ('you@example.com');` (kept out of this public repo).
 2. **Token:** `python scripts/new_project_token.py recruit-ai`, run the printed SQL in Supabase,
    and put `PROJECT_TOKEN=...` in Recruit AI's Render env.
 3. **Control API:** deploy with `render.yaml`, then set `DATABASE_URL` (Supabase connection
